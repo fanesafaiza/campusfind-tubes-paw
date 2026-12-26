@@ -1,14 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
+{{-- CSS DataTables Bootstrap 5 --}}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0">Kelola Kategori</h3>
     </div>
-
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
 
     @if($errors->any())
         <div class="alert alert-danger">
@@ -53,7 +52,7 @@
                                 <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="d-inline form-delete">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-delete">Hapus</button>
                                 </form>
                             </td>
                         </tr>
@@ -63,4 +62,51 @@
         </div>
     </div>
 </div>
+
+{{-- JS jQuery, DataTables, & SweetAlert2 --}}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).ready(function () {
+        // 1. Aktifkan DataTables
+        $('#categoriesTable').DataTable({
+            language: {
+                url: '//cdn.datatables.net/plug-ins/1.13.7/i18n/id.json'
+            }
+        });
+
+        // 2. Pop-up Konfirmasi Hapus (SweetAlert2)
+        $(document).on('click', '.btn-delete', function () {
+            let form = $(this).closest('form');
+            Swal.fire({
+                title: 'Yakin ingin menghapus?',
+                text: 'Data kategori yang dihapus tidak bisa dikembalikan.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
+
+    // 3. Notifikasi Sukses Otomatis (SweetAlert2)
+    @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Berhasil!',
+            text: "{{ session('success') }}",
+            timer: 2000,
+            showConfirmButton: false
+        });
+    @endif
+</script>
 @endsection
