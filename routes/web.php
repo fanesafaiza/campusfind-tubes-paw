@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AdminItemController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
@@ -26,9 +29,22 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn() => 'Dashboard Admin (Nadia)')->name('dashboard');
-    Route::get('/temuan', fn() => 'Katalog Temuan (Hanif)')->name('items.index');
-    Route::get('/temuan/create', fn() => 'Input Temuan (Hanif)')->name('items.create');
-    Route::get('/pengumuman', fn() => 'Kelola Pengumuman (Hanif)')->name('announcements.index');
-    Route::get('/kategori', fn() => 'Kelola Kategori (Nadia)')->name('categories.index');
+    // Bagian Nadia (Dashboard & Kategori)
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/kategori', [CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/kategori', [CategoryController::class, 'store'])->name('categories.store');
+    Route::put('/kategori/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/kategori/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    // Bagian Hanif (Katalog & Input Temuan, CRUD Pengumuman)
+    Route::get('/temuan', [AdminItemController::class, 'index'])->name('items.index');
+    Route::get('/temuan/create', [AdminItemController::class, 'create'])->name('items.create');
+    Route::post('/temuan', [AdminItemController::class, 'store'])->name('items.store');
+    Route::patch('/temuan/{item}/status', [AdminItemController::class, 'updateStatus'])->name('items.updateStatus');
+    Route::delete('/temuan/{item}', [AdminItemController::class, 'destroy'])->name('items.destroy');
+
+    Route::resource('pengumuman', AnnouncementController::class)
+        ->parameters(['pengumuman' => 'announcement'])
+        ->names('announcements')
+        ->except(['show']);
 });
