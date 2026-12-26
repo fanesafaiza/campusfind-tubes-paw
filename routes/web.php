@@ -21,6 +21,7 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/klaim/{claim}/bukti-pdf', [AdminDashboardController::class, 'exportClaimPdf'])->name('claims.pdf');
 
     Route::get('/temuan', fn() => 'Katalog Temuan (Hanif)')->name('items.index');
     Route::get('/temuan/create', fn() => 'Input Temuan (Hanif)')->name('items.create');

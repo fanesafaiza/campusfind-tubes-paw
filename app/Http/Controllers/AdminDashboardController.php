@@ -6,6 +6,8 @@ use App\Models\Item;
 use App\Models\Claim;
 use App\Models\Category;
 use App\Models\Announcement;
+use Barryvdh\DomPDF\Facade\Pdf;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class AdminDashboardController extends Controller
 {
@@ -25,5 +27,20 @@ class AdminDashboardController extends Controller
             'totalAnnouncements',
             'latestItems'
         ));
+    }
+
+    public function exportClaimPdf($id)
+    {
+        $claim = Claim::findOrFail($id);
+
+        $qrCode = base64_encode(
+            QrCode::format('svg')
+                ->size(120)
+                ->generate("CAMPUSFIND-CLAIM-{$claim->id}")
+        );
+
+        $pdf = Pdf::loadView('admin.pdf.bukti-klaim', compact('claim', 'qrCode'));
+
+        return $pdf->stream("bukti-klaim-{$claim->id}.pdf");
     }
 }
