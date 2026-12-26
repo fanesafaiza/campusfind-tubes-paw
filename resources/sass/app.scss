@@ -1,2 +1,36 @@
+// Ubah warna primary bawaan Bootstrap dari biru menjadi merah Telkom
+$primary: #c8102e;
+
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// Navbar Merah Gradient
+.navbar-telkom {
+    background: linear-gradient(135deg, #7f0019 0%, #c8102e 55%, #e63946 100%);
+}
+
+// Tombol Primary dengan Gradient
+.btn-primary {
+    background: linear-gradient(135deg, #a4061f 0%, #c8102e 100%);
+    border: none;
+
+    &:hover {
+        background: linear-gradient(135deg, #880419 0%, #a4061f 100%);
+    }
+}
+
+// Footer Gelap Elegan (Beda Warna dari Konten)
+.footer-telkom {
+    background-color: #1c1e26;
+    color: #d1d5db;
+    border-top: 4px solid #c8102e;
+
+    a {
+        color: #9ca3af;
+        transition: color 0.2s;
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}
