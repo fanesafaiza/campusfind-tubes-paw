@@ -6,6 +6,7 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
 use Illuminate\Support\Facades\Route;
@@ -18,7 +19,10 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
+    // Bagian Hanif (Katalog & Ajukan Klaim)
     Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
+    Route::get('/katalog/{item}', [CatalogController::class, 'show'])->name('catalog.show');
+    Route::post('/katalog/{item}/klaim', [ClaimController::class, 'store'])->name('claims.store');
 
     // Bagian Mutiara (Laporan Kehilangan, Riwayat, Pengumuman)
     Route::get('/lapor-kehilangan', [LostReportController::class, 'create'])->name('lost.create');
