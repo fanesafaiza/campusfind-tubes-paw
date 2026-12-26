@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminItemController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
@@ -17,7 +18,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
-    Route::get('/katalog', fn() => 'Halaman Katalog (Hanif)')->name('catalog.index');
+    Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
 
     // Bagian Mutiara (Laporan Kehilangan, Riwayat, Pengumuman)
     Route::get('/lapor-kehilangan', [LostReportController::class, 'create'])->name('lost.create');
@@ -30,14 +31,9 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-
     // Bagian Nadia (Dashboard, Kategori & Ekspor PDF)
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/klaim/{claim}/bukti-pdf', [AdminDashboardController::class, 'exportClaimPdf'])->name('claims.pdf');
-
-
-    // Bagian Nadia (Dashboard & Kategori)
-    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/kategori', [CategoryController::class, 'index'])->name('categories.index');
     Route::post('/kategori', [CategoryController::class, 'store'])->name('categories.store');
@@ -51,10 +47,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/temuan/{item}/status', [AdminItemController::class, 'updateStatus'])->name('items.updateStatus');
     Route::delete('/temuan/{item}', [AdminItemController::class, 'destroy'])->name('items.destroy');
 
-    Route::resource('pengumuman', AnnouncementController::class);
     Route::resource('pengumuman', AnnouncementController::class)
         ->parameters(['pengumuman' => 'announcement'])
         ->names('announcements')
         ->except(['show']);
-
 });
