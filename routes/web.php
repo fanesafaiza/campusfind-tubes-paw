@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminItemController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ClaimController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,9 +29,12 @@ Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Placeholder Nadia
-    Route::get('/dashboard', fn() => 'Dashboard Admin (Nadia)')->name('dashboard');
-    Route::get('/kategori', fn() => 'Kelola Kategori (Nadia)')->name('categories.index');
+    // Bagian Nadia (Dashboard & Kategori)
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/kategori', [CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/kategori', [CategoryController::class, 'store'])->name('categories.store');
+    Route::put('/kategori/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/kategori/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
     // Bagian Hanif (Katalog & Input Temuan, CRUD Pengumuman)
     Route::get('/temuan', [AdminItemController::class, 'index'])->name('items.index');
