@@ -4,9 +4,8 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminItemController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CatalogController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ClaimController;
+use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\LostReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AuthController::class, 'landing'])->name('landing');
@@ -17,15 +16,16 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
-    // Bagian Hanif (Katalog & Ajukan Klaim)
-    Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog.index');
-    Route::get('/katalog/{item}', [CatalogController::class, 'show'])->name('catalog.show');
-    Route::post('/katalog/{item}/klaim', [ClaimController::class, 'store'])->name('claims.store');
+    Route::get('/katalog', fn() => 'Halaman Katalog (Hanif)')->name('catalog.index');
 
-    // Placeholder Mutiara
-    Route::get('/lapor-kehilangan', fn() => 'Form Lapor Kehilangan (Mutiara)')->name('lost.create');
-    Route::get('/pengumuman', fn() => 'Halaman Pengumuman (Mutiara)')->name('announcements.index');
-    Route::get('/riwayat', fn() => 'Halaman Riwayat (Mutiara)')->name('history.index');
+    // Bagian Mutiara (Laporan Kehilangan, Riwayat, Pengumuman)
+    Route::get('/lapor-kehilangan', [LostReportController::class, 'create'])->name('lost.create');
+    Route::post('/lapor-kehilangan', [LostReportController::class, 'store'])->name('lost.store');
+    Route::get('/lapor-kehilangan/{item}/edit', [LostReportController::class, 'edit'])->name('lost.edit');
+    Route::put('/lapor-kehilangan/{item}', [LostReportController::class, 'update'])->name('lost.update');
+    Route::delete('/lapor-kehilangan/{item}', [LostReportController::class, 'destroy'])->name('lost.destroy');
+    Route::get('/riwayat', [HistoryController::class, 'index'])->name('history.index');
+    Route::get('/pengumuman', [HistoryController::class, 'announcements'])->name('announcements.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
