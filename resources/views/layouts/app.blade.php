@@ -34,7 +34,7 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Ringkasan Dashboard</a></li>
                                     <li><a class="dropdown-item" href="{{ route('admin.claims.index') }}">Verifikasi Pengajuan Klaim</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}#semua-laporan">Semua Laporan Barang</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('admin.reports.index') }}">Semua Laporan Barang</a></li>
                                     <li><a class="dropdown-item" href="{{ route('admin.categories.index') }}">Kelola Kategori</a></li>
                                 </ul>
                             </li>
