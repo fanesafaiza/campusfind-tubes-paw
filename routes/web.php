@@ -10,6 +10,8 @@ use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminReportController;
+
 
 Route::get('/', [AuthController::class, 'landing'])->name('landing');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -55,4 +57,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->parameters(['pengumuman' => 'announcement'])
         ->names('announcements')
         ->except(['show']);
+
+    // Halaman Semua Laporan Barang (Admin)
+    Route::get('/semua-laporan', [AdminReportController::class, 'index'])->name('reports.index');
+    Route::patch('/semua-laporan/{item}/status', [AdminReportController::class, 'updateStatus'])->name('reports.updateStatus');
+    Route::delete('/semua-laporan/{item}', [AdminReportController::class, 'destroy'])->name('reports.destroy');
+
 });
