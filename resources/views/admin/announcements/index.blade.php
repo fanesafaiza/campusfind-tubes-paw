@@ -18,6 +18,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>No</th>
+                        <th>Foto</th>
                         <th>Judul</th>
                         <th>Isi Pengumuman</th>
                         <th>Status</th>
@@ -26,8 +27,19 @@
                 </thead>
                 <tbody>
                     @forelse($announcements as $index => $ann)
+                        @php
+                            $gambar = $ann->photo_path ?? ($ann->item->photo_path ?? null);
+                        @endphp
                         <tr>
                             <td>{{ $index + 1 }}</td>
+                            <td>
+                                @if($gambar)
+                                    <img src="{{ asset('storage/' . $gambar) }}" alt="Foto"
+                                         class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
                             <td class="fw-semibold">{{ $ann->title }}</td>
                             <td class="small">{{ \Illuminate\Support\Str::limit($ann->content, 100) }}</td>
                             <td>
@@ -46,7 +58,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-4">Belum ada pengumuman.</td>
+                            <td colspan="6" class="text-center text-muted py-4">Belum ada pengumuman.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -6,6 +6,8 @@ use App\Models\Announcement;
 use App\Models\Item;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
 
 class AnnouncementController extends Controller
 {
@@ -24,23 +26,29 @@ class AnnouncementController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:150',
-            'content' => 'required|string',
+            'title'   => 'required|string|max:150',
             'item_id' => 'nullable|exists:items,id',
-            'is_active' => 'nullable|boolean',
+            'content' => 'required|string',
+            'photo'   => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('announcements', 'public');
+        }
+
         Announcement::create([
-            'user_id' => Auth::id(),
-            'item_id' => $request->item_id,
-            'title' => $request->title,
-            'content' => $request->content,
-            'is_active' => $request->has('is_active'),
+            'item_id'    => $request->item_id,
+            'title'      => $request->title,
+            'content'    => $request->content,
+            'photo_path' => $photoPath,
+            'is_active'  => $request->has('is_active'),
         ]);
 
         return redirect()->route('admin.announcements.index')
             ->with('swal_success', 'Pengumuman berhasil dipublikasikan!');
     }
+
 
     public function edit(Announcement $announcement)
     {
@@ -69,7 +77,12 @@ class AnnouncementController extends Controller
 
     public function destroy(Announcement $announcement)
     {
-        $announcement->delete();
+
+    if ($announcement->photo_path) {
+    Storage::disk('public')->delete($announcement->photo_path);
+    }
+
+    $announcement->delete();
 
         return redirect()->route('admin.announcements.index')
             ->with('swal_success', 'Pengumuman berhasil dihapus!');

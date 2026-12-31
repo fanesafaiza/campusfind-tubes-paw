@@ -10,12 +10,13 @@ class Announcement extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
-        'item_id',
-        'title',
-        'content',
-        'is_active',
+    'item_id',
+    'title',
+    'content',
+    'photo_path',
+    'is_active',
     ];
+
 
     public function user()
     {
