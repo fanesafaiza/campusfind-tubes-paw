@@ -10,6 +10,8 @@ use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminClaimController;
+
 
 Route::get('/', [AuthController::class, 'landing'])->name('landing');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -55,4 +57,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->parameters(['pengumuman' => 'announcement'])
         ->names('announcements')
         ->except(['show']);
+
+    // Halaman Peninjauan Klaim (Admin)
+    Route::get('/klaim', [AdminClaimController::class, 'index'])->name('claims.index');
+    Route::get('/klaim/{claim}', [AdminClaimController::class, 'show'])->name('claims.show');
+    Route::post('/klaim/{claim}/approve', [AdminClaimController::class, 'approve'])->name('claims.approve');
+    Route::post('/klaim/{claim}/reject', [AdminClaimController::class, 'reject'])->name('claims.reject');
+
 });
