@@ -11,6 +11,7 @@ use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\LostReportController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminReportController;
+use App\Http\Controllers\AdminClaimController;
 
 
 Route::get('/', [AuthController::class, 'landing'])->name('landing');
@@ -62,5 +63,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/semua-laporan', [AdminReportController::class, 'index'])->name('reports.index');
     Route::patch('/semua-laporan/{item}/status', [AdminReportController::class, 'updateStatus'])->name('reports.updateStatus');
     Route::delete('/semua-laporan/{item}', [AdminReportController::class, 'destroy'])->name('reports.destroy');
+    // Halaman Peninjauan Klaim (Admin)
+    Route::get('/klaim', [AdminClaimController::class, 'index'])->name('claims.index');
+    Route::get('/klaim/{claim}', [AdminClaimController::class, 'show'])->name('claims.show');
+    Route::post('/klaim/{claim}/approve', [AdminClaimController::class, 'approve'])->name('claims.approve');
+    Route::post('/klaim/{claim}/reject', [AdminClaimController::class, 'reject'])->name('claims.reject');
 
 });

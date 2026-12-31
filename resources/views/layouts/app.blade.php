@@ -33,7 +33,7 @@
                                 <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Dashboard Admin</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Ringkasan Dashboard</a></li>
-                                    <li><a class="dropdown-item" href="{{ Route::has('admin.claims.index') ? route('admin.claims.index') : route('admin.dashboard') . '#verifikasi-klaim' }}">Verifikasi Pengajuan Klaim</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('admin.claims.index') }}">Verifikasi Pengajuan Klaim</a></li>
                                     <li><a class="dropdown-item" href="{{ route('admin.reports.index') }}">Semua Laporan Barang</a></li>
                                     <li><a class="dropdown-item" href="{{ route('admin.categories.index') }}">Kelola Kategori</a></li>
                                 </ul>
