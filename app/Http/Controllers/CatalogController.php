@@ -12,7 +12,9 @@ class CatalogController extends Controller
     {
         $categories = Category::all();
 
-        $query = Item::with(['category', 'user'])->latest();
+        $query = Item::with(['category', 'user'])
+            ->where('type', 'temuan')
+            ->latest();
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -27,10 +29,6 @@ class CatalogController extends Controller
             $query->where('category_id', $request->category_id);
         }
 
-        if ($request->filled('type')) {
-            $query->where('type', $request->type);
-        }
-
         $items = $query->paginate(9)->withQueryString();
 
         return view('catalog.index', compact('items', 'categories'));
@@ -38,6 +36,8 @@ class CatalogController extends Controller
 
     public function show(Item $item)
     {
+        abort_if($item->type !== 'temuan', 404);
+
         $item->load(['category', 'user']);
         return view('catalog.show', compact('item'));
     }

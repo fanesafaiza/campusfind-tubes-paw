@@ -14,10 +14,10 @@
 <div class="card shadow-sm mb-4">
     <div class="card-body">
         <form action="{{ route('catalog.index') }}" method="GET" class="row g-2">
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <input type="text" name="search" class="form-control" placeholder="Cari nama barang, ciri, atau lokasi..." value="{{ request('search') }}">
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <select name="category_id" class="form-select">
                     <option value="">-- Semua Kategori --</option>
                     @foreach($categories as $cat)
@@ -25,13 +25,6 @@
                             {{ $cat->name }}
                         </option>
                     @endforeach
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select name="type" class="form-select">
-                    <option value="">-- Semua Tipe --</option>
-                    <option value="temuan" {{ request('type') == 'temuan' ? 'selected' : '' }}>Barang Temuan</option>
-                    <option value="hilang" {{ request('type') == 'hilang' ? 'selected' : '' }}>Laporan Hilang</option>
                 </select>
             </div>
             <div class="col-md-2 d-grid">
@@ -54,9 +47,7 @@
                 @endif
                 <div class="card-body d-flex flex-column">
                     <div class="mb-2">
-                        <span class="badge bg-{{ $item->type === 'temuan' ? 'success' : 'danger' }}">
-                            {{ $item->type === 'temuan' ? 'Temuan' : 'Hilang' }}
-                        </span>
+                        <span class="badge bg-success">Temuan</span>
                         <span class="badge bg-secondary">{{ $item->category->name ?? '-' }}</span>
                         <span class="badge bg-{{ $item->status === 'open' ? 'warning text-dark' : 'dark' }}">
                             {{ ucfirst($item->status) }}
@@ -77,7 +68,7 @@
     @empty
         <div class="col-12">
             <div class="alert alert-light border text-center text-muted py-5">
-                Belum ada data barang yang sesuai dengan pencarian.
+                Belum ada data barang temuan yang sesuai dengan pencarian.
             </div>
         </div>
     @endforelse
