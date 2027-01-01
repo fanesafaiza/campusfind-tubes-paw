@@ -1,21 +1,26 @@
 <?php
 
-namespace App\Models;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Announcement extends Model
+return new class extends Migration
 {
-    protected $fillable = [
-        'item_id',
-        'title',
-        'content',
-        'photo_path',
-        'is_active',
-    ];
-
-    public function item()
+    public function up(): void
     {
-        return $this->belongsTo(Item::class);
+        if (!Schema::hasColumn('announcements', 'photo_path')) {
+            Schema::table('announcements', function (Blueprint $table) {
+                $table->string('photo_path')->nullable();
+            });
+        }
     }
-}
+
+    public function down(): void
+    {
+        if (Schema::hasColumn('announcements', 'photo_path')) {
+            Schema::table('announcements', function (Blueprint $table) {
+                $table->dropColumn('photo_path');
+            });
+        }
+    }
+};
